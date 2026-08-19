@@ -170,6 +170,7 @@
     ]},
     { label:"MTNE", items:[
       {t:"Questionário MTNE", u:"https://investsmartfloripa-sys.github.io/roteiro-reuniao/", ic:"form"},
+      {t:"Apresentação R1", u:"apresentacao-r1.pdf", h:"PDF · 11 páginas", ic:"slides"},
       {t:"Apresentação Institucional", u:"https://1drv.ms/b/s!ArxwK5Vur_i5ivxJwCNzd8mbVClpKA?e=bV0Rly", ic:"slides"}
     ]},
     { label:"Alocação e Economia", items:[
@@ -186,6 +187,8 @@
     'chat.whatsapp.com':'WhatsApp','calendly.com':'Calendly','investsmartfloripa-sys.github.io':'GitHub Pages'
   };
   function host(u){ try{ var h=new URL(u).hostname.replace(/^www\./,''); return HOSTS[h]||h; }catch(e){ return ''; } }
+  // links relativos (arquivos hospedados junto da página) viram URL completa ao copiar
+  function abs(u){ try{ return new URL(u, location.href).href; }catch(e){ return u; } }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
   var html = '';
@@ -200,8 +203,8 @@
         right = '<span class="chip">definir link</span>';
       } else {
         titleHtml = '<a href="'+esc(it.u)+'" target="_blank" rel="noopener noreferrer">'+esc(it.t)+'</a>';
-        hostHtml  = esc(host(it.u));
-        right = '<button class="copy" type="button" aria-label="Copiar link" data-u="'+esc(it.u)+'">'+ICON.copy+'</button>'
+        hostHtml  = esc(it.h || host(it.u));
+        right = '<button class="copy" type="button" aria-label="Copiar link" data-u="'+esc(abs(it.u))+'">'+ICON.copy+'</button>'
               + '<span class="chev">'+ICON.chev+'</span>';
       }
       rows += '<div class="row'+(it.todo?' todo':'')+'" data-s="'+esc(search)+'">'
